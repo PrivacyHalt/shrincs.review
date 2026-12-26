@@ -1,0 +1,25 @@
+=== Nanoda infer_let cache-leak verification ===
+
+[case1_same_depth_capture]
+  unedited          : PASS  (inferred=Pi(binder_type=Const(name='Bool'), body=App(fun=App(fun=App(fun=Const(name='Eq'), arg=Const(name='True')), arg=Const(name='True.intro')), arg=Const(name='True.intro'))))
+  patched (release) : FAIL  (AssertionError: assert_def_eq failed:
+  inferred: Pi(binder_type=Const(name='Bool'), body=App(fun=App(fun=App(fun=Const(name='Eq'), arg=Const(name='True')), arg=Const(name='True.intro')), arg=Var(dbj_idx=0)))
+  expected: Pi(binder_type=Const(name='Bool'), body=App(fun=App(fun=App(fun=Const(name='Eq'), arg=Const(name='True')), arg=Const(name='True.intro')), arg=Const(name='True.intro'))))
+  patched (debug)   : FAIL  (AssertionError: assert_def_eq failed:
+  inferred: Pi(binder_type=Const(name='Bool'), body=App(fun=App(fun=App(fun=Const(name='Eq'), arg=Const(name='True')), arg=Const(name='True.intro')), arg=Var(dbj_idx=0)))
+  expected: Pi(binder_type=Const(name='Bool'), body=App(fun=App(fun=App(fun=Const(name='Eq'), arg=Const(name='True')), arg=Const(name='True.intro')), arg=Const(name='True.intro'))))
+
+[case2_depth2_to_depth1_underflow]
+  unedited          : PASS  (inferred=Pi(binder_type=Const(name='Bool'), body=App(fun=App(fun=App(fun=Const(name='Eq'), arg=Const(name='True')), arg=Const(name='True.intro')), arg=Const(name='True.intro'))))
+  patched (release) : FAIL  (RuntimeError: panic: no loose bvars allowed in infer (got Var(dbj_idx=65535)))
+  patched (debug)   : FAIL  (OverflowError: u16 underflow in fvar_to_bvar(num_open_binders=1, dbj_level=1))
+
+[case3_depth3_to_depth1_underflow]
+  unedited          : PASS  (inferred=Pi(binder_type=Const(name='Bool'), body=App(fun=App(fun=App(fun=Const(name='Eq'), arg=Const(name='True')), arg=Const(name='True.intro')), arg=Const(name='True.intro'))))
+  patched (release) : FAIL  (RuntimeError: panic: no loose bvars allowed in infer (got Var(dbj_idx=65534)))
+  patched (debug)   : FAIL  (OverflowError: u16 underflow in fvar_to_bvar(num_open_binders=1, dbj_level=2))
+
+[control_no_fvar_in_let_type]
+  unedited          : PASS  (inferred=Pi(binder_type=Const(name='Bool'), body=App(fun=App(fun=App(fun=Const(name='Eq'), arg=Const(name='True')), arg=Const(name='True.intro')), arg=Const(name='True.intro'))))
+  patched (release) : PASS  (inferred=Pi(binder_type=Const(name='Bool'), body=App(fun=App(fun=App(fun=Const(name='Eq'), arg=Const(name='True')), arg=Const(name='True.intro')), arg=Const(name='True.intro'))))
+  patched (debug)   : PASS  (inferred=Pi(binder_type=Const(name='Bool'), body=App(fun=App(fun=App(fun=Const(name='Eq'), arg=Const(name='True')), arg=Const(name='True.intro')), arg=Const(name='True.intro'))))
