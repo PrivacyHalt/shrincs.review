@@ -1,0 +1,23 @@
+=== 1. Minimal 4-leaf counterexample: [[A, A], [A, A]] ===
+H_A       = a85b2107f791b26a84e7586c28cec7cb61202ed3d01944d832500f363782d675
+H_AA      = cf05658a050ff2a07c003f2d57a1a75ee7f97306a5aa126bd1070a02a502cd66
+root      = 4696542923960af4a8d00d064829177164cebe4ca53884e1c0d002cf826bf7f5
+set size  = 1 (4 identical 97-byte control blocks collapsed to 1)
+cb_len    = 97 bytes; siblings = [H_A, H_AA]
+  [trace] depth=1: L592-593 duplicate check failed: TapBranch(sub[1], sub[1])=cf05658a050ff2a0... != node.hash=0000000000000000...; pushing unexplored sub[1]
+  [trace] depth=2: hit !node.explored (L584) -> return nullopt
+orig result = None; fixed result = 4 leaves, root match = True
+
+=== 2. Targeted failure & control cases ===
+  [[A,A],[A,A]] (4-leaf nested symmetric)                  | orig=NULLOPT         | fixed=OK (4 leaves)
+  [C,[[A,A],[A,A]]] (5-leaf non-root nested)               | orig=NULLOPT         | fixed=OK (5 leaves)
+  [[[A,B],[A,B]],[[A,B],[A,B]]] (8-leaf nested non-leaf)   | orig=NULLOPT         | fixed=OK (8 leaves)
+  [A,A] (single-level symmetric control)                   | orig=OK (2 leaves)   | fixed=OK (2 leaves)
+  [C,[A,A]] (non-root single-level control)                | orig=OK (3 leaves)   | fixed=OK (3 leaves)
+  [[A,B],[A,B]] (single-level non-leaf control)            | orig=OK (4 leaves)   | fixed=OK (4 leaves)
+  [[[A,A],B],[[A,A],B]] (non-adjacent nested control)      | orig=OK (6 leaves)   | fixed=OK (6 leaves)
+  [L0,[L1,L0]] (p2mr_duplicate_leaves cross-depth sibs)    | orig=OK (3 leaves)   | fixed=OK (3 leaves)
+  depth-128 comb (128 identical sibling hashes)            | orig=OK (129 leaves) | fixed=OK (129 leaves)
+
+=== 3. Exhaustive check over all complete binary trees n=1..6 on {A, B} ===
+  total=3238, orig_fail=58, theorem_disagree=0, fix_fail=0, fix_mismatch=0
