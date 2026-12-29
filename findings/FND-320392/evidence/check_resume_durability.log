@@ -1,0 +1,16 @@
+=== PINNED (skip write/sync when current == Some(next_state)) ===
+Case 1a (mark_exhausted dir_sync err -> resume(5) -> power_loss): resume_ret=('Exhausted', -1), dir_syncs_in_resume=0, post_reboot_state=('Next', 3), post_reboot_reserve=3
+Case 1b (mark_exhausted SIGKILL after File::create -> resume(5) -> power_loss): resume_ret=('Exhausted', -1), dir_syncs_in_resume=0, post_reboot_state=('Next', 3), post_reboot_reserve=3
+Case 2 (resume(5) dir_sync err + manual unlock -> resume(5) -> power_loss): resume_ret=('Next', 5), dir_syncs_in_resume=0, post_reboot_state=('Next', 2), post_reboot_reserve=2
+Case 3 (register dir_sync err -> resume(0) -> power_loss): resume_ret=('Next', 0), dir_syncs_in_resume=0, post_reboot_state=None, post_reboot_reserve=None
+Control A (normal synced resume(5) -> equal resume(5) -> power_loss): resume_ret=('Next', 5), post_reboot_state=('Next', 5), post_reboot_reserve=5
+Control B (crashed resume(5) without manual unlock -> retry): Err(Locked)
+
+=== FIXED (sync observed file + dir on equal resume) ===
+Case 1a (mark_exhausted dir_sync err -> resume(5) -> power_loss): resume_ret=('Exhausted', -1), dir_syncs_in_resume=2, post_reboot_state=('Exhausted', -1), post_reboot_reserve=None
+Case 1b (mark_exhausted SIGKILL after File::create -> resume(5) -> power_loss): resume_ret=('Exhausted', -1), dir_syncs_in_resume=2, post_reboot_state=('Exhausted', -1), post_reboot_reserve=None
+Case 2 (resume(5) dir_sync err + manual unlock -> resume(5) -> power_loss): resume_ret=('Next', 5), dir_syncs_in_resume=2, post_reboot_state=('Next', 5), post_reboot_reserve=5
+Case 3 (register dir_sync err -> resume(0) -> power_loss): resume_ret=('Next', 0), dir_syncs_in_resume=2, post_reboot_state=('Next', 0), post_reboot_reserve=0
+Control A (normal synced resume(5) -> equal resume(5) -> power_loss): resume_ret=('Next', 5), post_reboot_state=('Next', 5), post_reboot_reserve=5
+Control B (crashed resume(5) without manual unlock -> retry): Err(Locked)
+
