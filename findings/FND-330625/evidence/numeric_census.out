@@ -1,0 +1,30 @@
+=== pq_script_assets.json (blob bbd10b27dfb115ee1d99ebb7a78e48ca36281e44, 168 entries) ===
+Leaf breakdown: {'0xc0': 23, '0xc2': 136, '0xc4': 5, 'no-script-path': 4}
+CScriptNum opcodes in script bytecode (all leaves): {'OP_CHECKSIGADD': 17, 'OP_NOT': 13, 'OP_NUMEQUAL': 12, 'OP_PICK': 1, 'OP_ROLL': 1}
+CScriptNum opcodes in script bytecode (0xc2 leaves): {'OP_CHECKSIGADD': 14, 'OP_NOT': 13, 'OP_NUMEQUAL': 9, 'OP_PICK': 1, 'OP_ROLL': 1}
+CScriptNum opcodes ABSENT from all 0xc2 leaves (20/25):
+  OP_1ADD, OP_1SUB, OP_NEGATE, OP_ABS, OP_0NOTEQUAL, OP_ADD, OP_SUB, OP_BOOLAND, OP_BOOLOR, OP_NUMEQUALVERIFY, OP_NUMNOTEQUAL, OP_LESSTHAN, OP_GREATERTHAN, OP_LESSTHANOREQUAL, OP_GREATERTHANOREQUAL, OP_MIN, OP_MAX, OP_WITHIN, OP_CHECKLOCKTIMEVERIFY, OP_CHECKSEQUENCEVERIFY
+Rows expecting script-number error (1): [(25, 'Script number overflowed or is non-minimally encoded', 'c2/add_num: OP_CHECKSIGADD with a 5-byte number')]
+
+Executed CScriptNum opcode operand byte-length summary in 0xc2 leaves:
+  OP_CHECKSIGADD  : 13 executions across 11 rows [24, 25, 29, 43, 44, 45, 103, 109, 110, 155, 156] | operand_byte_lengths=[0, 1, 4, 5] | max=5B | >4B=[(25, [5], 'SCRIPTNUM_ERROR')]
+  OP_NOT          :  8 executions across  8 rows [18, 28, 140, 144, 146, 148, 150, 160] | operand_byte_lengths=[0] | max=0B | >4B=[]
+  OP_NUMEQUAL     :  8 executions across  8 rows [29, 43, 44, 103, 109, 110, 155, 156] | operand_byte_lengths=[1] | max=1B | >4B=[]
+  OP_PICK         :  1 executions across  1 rows [62] | operand_byte_lengths=[1] | max=1B | >4B=[]
+  OP_ROLL         :  1 executions across  1 rows [56] | operand_byte_lengths=[1] | max=1B | >4B=[]
+
+=== test-vectors.json (blob 0a57e3e2c891f327d31691cf13b0a9de43875a3f, 200 entries) ===
+Leaf breakdown: {'0xc0': 6, '0xc2': 193, '0xc4': 1}
+CScriptNum opcodes in script bytecode (all leaves): {'OP_CHECKSIGADD': 28, 'OP_NOT': 14, 'OP_NUMEQUAL': 16, 'OP_PICK': 1, 'OP_ROLL': 1}
+CScriptNum opcodes in script bytecode (0xc2 leaves): {'OP_CHECKSIGADD': 28, 'OP_NOT': 14, 'OP_NUMEQUAL': 16, 'OP_PICK': 1, 'OP_ROLL': 1}
+CScriptNum opcodes ABSENT from all 0xc2 leaves (20/25):
+  OP_1ADD, OP_1SUB, OP_NEGATE, OP_ABS, OP_0NOTEQUAL, OP_ADD, OP_SUB, OP_BOOLAND, OP_BOOLOR, OP_NUMEQUALVERIFY, OP_NUMNOTEQUAL, OP_LESSTHAN, OP_GREATERTHAN, OP_LESSTHANOREQUAL, OP_GREATERTHANOREQUAL, OP_MIN, OP_MAX, OP_WITHIN, OP_CHECKLOCKTIMEVERIFY, OP_CHECKSEQUENCEVERIFY
+Rows expecting script-number error (1): [(25, 'Script number overflowed or is non-minimally encoded', 'c2/add_num: OP_CHECKSIGADD with a 5-byte number')]
+
+Executed CScriptNum opcode operand byte-length summary in 0xc2 leaves:
+  OP_CHECKSIGADD  : 27 executions across 18 rows [24, 25, 29, 43, 44, 45, 89, 95, 96, 130, 131, 190, 191, 192, 193, 194, 195, 196] | operand_byte_lengths=[0, 1, 4, 5] | max=5B | >4B=[(25, [5], 'SCRIPTNUM_ERROR')]
+  OP_NOT          :  9 executions across  9 rows [18, 28, 115, 119, 121, 123, 125, 135, 149] | operand_byte_lengths=[0] | max=0B | >4B=[]
+  OP_NUMEQUAL     : 15 executions across 15 rows [29, 43, 44, 89, 95, 96, 130, 131, 190, 191, 192, 193, 194, 195, 196] | operand_byte_lengths=[1] | max=1B | >4B=[]
+  OP_PICK         :  1 executions across  1 rows [62] | operand_byte_lengths=[1] | max=1B | >4B=[]
+  OP_ROLL         :  1 executions across  1 rows [56] | operand_byte_lengths=[1] | max=1B | >4B=[]
+
