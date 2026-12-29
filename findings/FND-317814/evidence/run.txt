@@ -1,0 +1,23 @@
+[1] OP_EQUALVERIFY (3 distinct equal 6,000B, 5/3 B/cmp): 2388405 cmps, 14.330 GB compared
+  Shared(vectorized)           ok=1 peak=9   hash_ops=0 bytes_hashed=0 time=0.2720 s
+  Shared(byte-by-byte)         ok=1 peak=9   hash_ops=0 bytes_hashed=0 time=3.5414 s
+  Naive(vectorized)            ok=1 peak=9   hash_ops=0 bytes_hashed=0 time=1.1342 s
+[1b] OP_EQUAL (3 distinct last-byte-unequal 6,000B, 12/5 B/cmp): 1658615 cmps, 9.9517 GB compared
+  Shared(vectorized)           ok=1 peak=7   hash_ops=0 bytes_hashed=0 time=0.1484 s
+  Shared(byte-by-byte)         ok=1 peak=7   hash_ops=0 bytes_hashed=0 time=2.3637 s
+[2a] OP_VERIFY (OP_DUP OP_VERIFY, 2 B/check, late-true 6,000B): 1996343 checks, 11.9781 GB scanned
+  Shared(full)                 ok=1 peak=2   hash_ops=0 bytes_hashed=0 time=0.0264 s
+  SharedNoTruth(L28-30)        ok=1 peak=2   hash_ops=0 bytes_hashed=0 time=2.8932 s
+  Naive(valtype)               ok=1 peak=2   hash_ops=0 bytes_hashed=0 time=3.0661 s
+[2b] OP_VERIFY (OP_3DUP + 3x OP_VERIFY, 4/3 B/check, late-true 6,000B): 2994510 checks, 17.9671 GB scanned
+  Shared(full)                 ok=1 peak=6   hash_ops=0 bytes_hashed=0 time=0.0245 s
+  SharedNoTruth(L28-30)        ok=1 peak=6   hash_ops=0 bytes_hashed=0 time=4.2966 s
+  Naive(valtype)               ok=1 peak=6   hash_ops=0 bytes_hashed=0 time=4.6731 s
+[3] OP_IFDUP on zeros (1 B/check, 6,000B all-zero): 3992685 checks, 23.9561 GB scanned
+  Shared(full, all-zero)       ok=1 peak=1   hash_ops=0 bytes_hashed=0 time=0.0102 s
+  Shared(full, neg-zero)       ok=1 peak=1   hash_ops=0 bytes_hashed=0 time=0.0102 s
+  SharedNoTruth(L28-30)        ok=1 peak=1   hash_ops=0 bytes_hashed=0 time=5.8915 s
+  Naive(valtype)               ok=1 peak=1   hash_ops=0 bytes_hashed=0 time=6.6099 s
+[4] OP_3DUP to 999 + OP_2DROP (830 B / 996 copies, 7,200 B/WU): 4790760 copies, 28.7446 GB payload copied
+  Shared(full)                 ok=1 peak=999 hash_ops=0 bytes_hashed=0 time=0.0389 s
+  Naive(valtype)               ok=1 peak=999 hash_ops=0 bytes_hashed=0 time=1.1808 s
