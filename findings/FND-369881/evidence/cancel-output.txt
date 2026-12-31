@@ -1,0 +1,10 @@
+csv header: ['index', 'secret key', 'public key', 'cXOF', 'aux_rand', 'message', 'signature', 'verification result', 'comment']
+valid 67 invalid 24
+canceling pair from valid #0 and #1
+  Verify(c1) = False  Verify(c2) = False
+  sig1' = 1FBFCBAB3BDBF214B230871BADD4B26DC8104724668343E03A52C064F60488ACA40C9E37C7567CDC75D67FA19BDD4A80F2C521903FB9DA9549EA0B05DA99BC7CBB80A7B681FEE4A6D8C2729BF8B615E20CA5EBAD0F16F6515C2A307D2B5771399A7B036A98E9FE8A7B97FDB2B291DE1EF9A2209C2109DC746358EBAD245E1B93A50888
+  sig2' = 1AD3D16923E7CF845A36F7C708DAE0A108A2C7FE64DF149A36F220DCF52C17081A91A58C90558EE79470E23705C1F3625D34C6BAC01787FE697D68DE0EE44C4A11119964F2618053A83B79446EA84C7C5726F0C33B8D0E7F34801042DA5F2A928ACDC37E1E7626CB0BB9831C30AB43D82C715F34D87773F92D59E7022F920E6F021C62
+spec     : shipped-self-test-failures=0  canceling-pair-accepted=False  6-batch-with-pair-accepted=False
+ones     : shipped-self-test-failures=0  canceling-pair-accepted=True  6-batch-with-pair-accepted=True
+equal    : shipped-self-test-failures=0  canceling-pair-accepted=False  6-batch-with-pair-accepted=True
+equal_all: shipped-self-test-failures=0  canceling-pair-accepted=True  6-batch-with-pair-accepted=True
