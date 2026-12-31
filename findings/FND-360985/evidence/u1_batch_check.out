@@ -1,0 +1,4 @@
+signature rows with a public key: 67 valid, 24 invalid
+[pinned: a.size + 1 = pk.size] existing driver checks pass: True (all-valid batch True, invalid pairs accepted []); u=1 valid rejected: 0/67; u=1 invalid accepted: 0/24; u=1 equals reference schnorr_verify on every row: True
+[mutant M1: a.size >= 1] existing driver checks pass: True (all-valid batch True, invalid pairs accepted []); u=1 valid rejected: 67/67; u=1 invalid accepted: 0/24; u=1 equals reference schnorr_verify on every row: False
+[mutant M2: exact and a.size >= 1] existing driver checks pass: True (all-valid batch True, invalid pairs accepted []); u=1 valid rejected: 67/67; u=1 invalid accepted: 0/24; u=1 equals reference schnorr_verify on every row: False
