@@ -1,0 +1,6 @@
+[PASS] 1. xSHA256: l=0 yields []; len(x)=2^32 and block index i=2^32 wrap int_to_bytes(_, 4) to [0,0,0,0].
+[PASS] 2. scalar_to_bytes / sig_to_bytes: s=2^521 yields header 0x18; s=2^526+1 aliases s=1 identically.
+[PASS] 3. point_to_bytes(affine(2^521, 0)): emits 0x0a||0^65, decoded by point_from_bytes to valid curve point (0, y_odd).
+[PASS] 4. cxof_shake128: len(tag1)=257, x1=[] collides identically with len(tag2)=1, len(x2)=90 (SHAKE128 prefix 71f7b9c3d0d6ba9a...).
+[PASS] 5. SecKeyGen(-1): returns Some([0x0c, 0xff*65]) instead of None; rejected by scalar_from_bytes_checked.
+[PASS] 6. BatchVerify: invalid sig2 passes with non-negative out-of-range a2=n and negative a2=-1.
