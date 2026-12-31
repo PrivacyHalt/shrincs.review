@@ -1,0 +1,19 @@
+test-vectors.csv blob sha1:       19e3b5c375ef343b4fcf527fca55dc70e9d5fa51
+point-test-vectors.csv blob sha1: 853f2742c462aac7bb69d3df2c5c1b12f9f0d480
+test-vectors.csv total rows: 103 (verification rows: 91, invalid-seckey rows: 12)
+spec_verify matches:                              91/91
+mutant_negated_fermat_verify matches:             91/91
+mutant_canonical_inf_fallthrough_verify matches:  91/91
+rows with k = 0 (s*G - e*P = infinity):           [(85, '83', '0x1c', '0x8', 0, 0, 'FALSE')]
+rows with x(R) = 0:                               [(85, '83', '0x1c', '0x8', 0, 'FALSE')]
+rows with 0x09||n[1:66] as pk or R:               []
+point-test-vectors.csv matches:                   13/13
+point-test-vectors.csv X = 0 rows:                [(2, '0', '0x08', 'X is zero and Y is even'), (3, '1', '0x0A', 'X is zero and Y is odd')]
+Row #83 exact reproduction:                       PASS (sig[0]=0x1C, R_hdr=0x08)
+Odd-Y companion (R = 0x0A||0^65, k = 0):
+  sig[0] = 0x1E (bit 1 = 1, bit 2 = 1)
+  s*G - e*P is infinity:                          True
+  spec_verify:                                    False
+  mutant_negated_fermat_verify:                   True
+  mutant_canonical_inf_fallthrough_verify:        True
+  companion sig hex: 1E00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008D6ACFA8A70BAE8D6B3C5EE6800372BA11E8D7D0EB27C9C308F3D6374CDE6268766DD61332B1B9442FF4EFCDF1AFA18C8CE89755F79F7406B743FCA6766E860821
