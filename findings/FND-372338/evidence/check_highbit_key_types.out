@@ -1,0 +1,14 @@
+Spec partition of 256 bytes: defined=7, unknown=249 (bit-7 set 0x80..0xFF: 128)
+Unsigned (t==0 || (t&0x3C)!=0 || t>0x43) mismatches vs spec: 0
+
+bug1_signed_range_guard      | def=PASS L306=PASS 00..7F=PASS | mismatches=  8 | 0x80=DEFINED(step3)(CAUGHT) 0x81=DEFINED(step3)(CAUGHT) 0xFF=UNKNOWN(pass) (missed)
+bug2_signed_neg_reject       | def=PASS L306=PASS 00..7F=PASS | mismatches=128 | 0x80=FAIL          (CAUGHT) 0x81=FAIL          (CAUGHT) 0xFF=FAIL          (CAUGHT)
+bug3_signed_eof_sentinel     | def=PASS L306=PASS 00..7F=PASS | mismatches=  1 | 0x80=UNKNOWN(pass) (missed) 0x81=UNKNOWN(pass) (missed) 0xFF=FAIL          (CAUGHT)
+bug4_signed_table_oob        | def=PASS L306=PASS 00..7F=PASS | mismatches=128 | 0x80=OOB_NEG_INDEX (CAUGHT) 0x81=OOB_NEG_INDEX (CAUGHT) 0xFF=OOB_NEG_INDEX (CAUGHT)
+bug5_unsigned_7bit_mask      | def=PASS L306=PASS 00..7F=PASS | mismatches=  7 | 0x80=UNKNOWN(pass) (missed) 0x81=DEFINED(step3)(CAUGHT) 0xFF=UNKNOWN(pass) (missed)
+bug6_unsigned_ext_truncated  | def=PASS L306=PASS 00..7F=PASS | mismatches=128 | 0x80=FAIL          (CAUGHT) 0x81=FAIL          (CAUGHT) 0xFF=FAIL          (CAUGHT)
+
+Length-sensitive check for bug6_unsigned_ext_truncated:
+  1B [0x80]: FAIL (spec: UNKNOWN(pass))
+ 33B [0x81||32B]: UNKNOWN(pass) (spec: UNKNOWN(pass))
+ 33B [0xFF||32B]: UNKNOWN(pass) (spec: UNKNOWN(pass))
