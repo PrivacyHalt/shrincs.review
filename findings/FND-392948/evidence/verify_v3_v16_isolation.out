@@ -1,0 +1,48 @@
+== 1. Blob SHA-1 verification ==
+OK waystone/bip-waystone.md: 5a058c6f8b4cdf093ff60449e61e902018ba35cd
+OK waystone/bip-0141.mediawiki: 442d9dd8bfc9816414ebc129dacd7e462f5d8c8a
+OK bitcoin-dev/doc/p2mr-pqc.md: 3b020bd70810c933a4b8315e2915e1bd0ffa10ea
+OK bitcoin-dev/src/script/interpreter.cpp: 2f3989308d270872db9e1c869b9084d232eb8925
+OK bitcoin-dev/src/policy/policy.h: a852f6290f7189660cb31a3e8ad2690700d4e897
+OK bitcoin-dev/src/consensus/params.h: 2ef4a7cfca90de08e21ca1e8d2de9c5583b8f07a
+OK bitcoin-dev/src/kernel/chainparams.cpp: 485b51301810b5da4cb362e265fe582821df3d91
+OK bitcoin-dev/src/validation.cpp: eba2764918c84faf84d79da5546a1df8e25420a5
+OK bitcoin-dev/src/test/p2mr_tests.cpp: ca0e2ed550a0428f227bc8214aacd1a8085b41d5
+OK bitcoin-dev/src/test/transaction_tests.cpp: 95c09c65e77876e811fead8877e0f140eeaaa24d
+OK bitcoin-dev/src/test/data/p2mr_script_vectors.json: 4e357b50574dc2e5c053ace195c1c0aa7d616b5c
+OK bitcoin-dev/src/test/data/p2mr_hybrid_secp256k1_vectors.json: 8edc966210718e40727c6b632dbd650adea97970
+OK bitcoin-dev/test/functional/feature_p2mr.py: 3e9387acd9aec9119c7053ecd25b466d0b985882
+
+== 2. Waystone & BIP 141 specification checks ==
+bip-waystone.md L65 targets strictly version number 2 (32-byte program)
+bip-waystone.md L146 p2mr_output_script emits strictly 0x52 0x20 || h
+bip-waystone.md L176-178 has no test vectors yet ('to follow')
+bip-0141.mediawiki L86, L109 reserves OP_1..OP_16 (0x51..0x60) for future extensions
+
+== 3. Census of all checked-in bitcoin-dev P2MR vector prevouts ==
+p2mr_script_vectors.json: 152 rows, (ver, len) counts = {(2, 32): 152}
+p2mr_hybrid_secp256k1_vectors.json: 8 rows, (ver, len) counts = {(2, 32): 8}
+Total checked-in P2MR rows = 160; witness v3..v16 prevouts = 0
+
+== 4. Mutation equivalence on all 160 checked-in rows (witversion == 2 vs >= 2) ==
+Compared 960 (row, flag_set) evaluations across 160 rows: 0 divergences
+
+== 5. Distinguishing witness v3..v16 (0x5320||r .. 0x6020||r) isolation vectors ==
+Using 32-byte non-zero root r = c33a0854f8b5ef91ba988d30355e1f480e7ffee37ff8b63968d4ddf6d2847628 (ecc_true depth-5 0xc4 OP_TRUE leaf)
+All 14 versions v3..v16 (0x53..0x60) diverge under witversion >= 2:
+  empty witness, CONSENSUS|P2MR:      OK vs WITNESS_EMPTY (14/14)
+  empty witness, STANDARD|P2MR:       DISCOURAGE vs WITNESS_EMPTY (14/14)
+  1-item witness, CONSENSUS|P2MR:     OK vs WITNESS_MISMATCH (14/14)
+  ecc_true witness, STANDARD|P2MR:    DISCOURAGE vs OK (14/14)
+  ecc_true witness, CONSENSUS|P2MR|ECC_DISABLED: OK vs ECC_DISABLED (14/14)
+
+== 6. Static test-suite & activation-default checks in bitcoin-dev ==
+interpreter.cpp L2242: exact witversion == 2 predicate confirmed
+params.h L116: P2MRHeight defaults to INT_MAX on all chains (including regtest)
+policy.h L118-131: SCRIPT_VERIFY_P2MR absent from STANDARD_SCRIPT_VERIFY_FLAGS
+feature_p2mr.py: 0 references to OP_3..OP_16; all 6 self.fund() calls use native v2 32B scripts
+transaction_tests.cpp L1375-1395: v2..v16 loop calls Solver and SpendsNonAnchorWitnessProg only (no VerifyScript)
+test/functional/feature_taproot.py: 0 references to p2mr (runs with P2MR inactive)
+test/functional/p2p_segwit.py: 0 references to p2mr (runs with P2MR inactive)
+
+ALL CHECKS PASSED
