@@ -1,0 +1,30 @@
+# bip-waystone.md blob 5a058c6f8b4cdf093ff60449e61e902018ba35cd (BitcoinWaystone/bips e656aaba)
+## L51-53
+The P2MR construction, as previously proposed by [BIP360][], is identical to Taproot (see [BIP341][]), except that it omits the key path spending option:[^no-key-path]
+instead of constructing the witness program by tweaking an internal key with the Merkle root of the script tree,
+the internal key is omitted and the Merkle root of the script tree is directly used as the witness program.[^witness-program]
+## L87-89
+It is relevant to wallet software that implements receiving and spending, and does not describe consensus rules.
+
+P2MR outputs are constructed much like [BIP341][] Taproot outputs, except without the last tweaking step.
+## L98-100
+Satisfying any of these conditions is sufficient to spend the output.
+Once the spending conditions are split into a tree whose leaves are (leaf_version, script) tuples,
+the output script can be created and spent using the Python3 algorithms below.
+## L216-217
+    The script tree allows us to define multiple alternative leaves at receive time, but to choose one leaf at spend time.
+    This retains some of Taproot’s privacy benefits by keeping unused spending conditions private, and saves the additional blockspace necessary to codify all alternative spending conditions in one script.
+# bip-0341.mediawiki blob 0764e6cb762b6c17d3b3430af5532e0c63365993 (same commit)
+## L157
+* If one or more of the spending conditions consist of just a single key (after aggregation), the most likely one should be made the internal key. If no such condition exists, it may be worthwhile adding one that consists of an aggregation of all keys participating in all scripts combined; effectively adding an "everyone agrees" branch. If that is inacceptable, pick as internal key a "Nothing Up My Sleeve" (NUMS) point, i.e., a point with unknown discrete logarithm. One example of such a point is ''H = lift_x(0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0)'' which is [https://github.com/ElementsProject/secp256k1-zkp/blob/11af7015de624b010424273be3d91f117f172c82/src/modules/rangeproof/main_impl.h#L16 constructed] by taking the hash of the standard uncompressed encoding of the [https://www.secg.org/sec2-v2.pdf secp256k1] base point ''G'' as X coordinate. In order to avoid leaking the information that key path spending is not possible it is recommended to pick a fresh integer ''r'' in the range ''0...n-1'' uniformly at random and use ''H + rG'' as internal key. It is possible to prove that this internal key does not have a known discrete logarithm with respect to ''G'' by revealing ''r'' to a verifier who can then reconstruct how the internal key was created.
+# notes/000011-bitcoin-upgrade/04-backup.md blob e8b761dab5902578dbf452fce1a6b45507572c35 (anthropics/crypto-notes a9d52cd5)
+## L11-11
+A spend through the ECC leaf carries a Merkle path, which in a two-leaf tree is the backup leaf's hash. If that leaf is the same at every address, so is its hash. As [bitgould explains](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/203), anyone can then link all the wallet's spends, though the backup has never been used.
+## L15-17
+[conduition's wallet design](https://groups.google.com/g/bitcoindev/c/5tLKm8RsrZ0/m/WE-R3z85AAAJ) has the remedy. Each backup leaf gets a different *salt*, 16 bytes that the script discards. This adds 18 WU to a backup spend, and nothing to an ECC spend.
+
+conduition also asks that the salt be unguessable, and a wallet that overlooks this will seem fine at first. Suppose that the salt is just the address's number. The hashes all differ, and nothing is linked. Then the owner makes one backup spend, perhaps as a test, which publishes the static key. Now anyone can hash that key with salts 0, 1, 2 and so on, and pick out the wallet's whole history.
+## L21-21
+With salts derived from a secret in the descriptor, keys and scripts link backup spends only to one another ([Appendix C](appendices/c-backup.md#what-an-observer-can-link)). The flow of coins still shows: a backup spend of change points to the payment that made it.
+# search: grep -n -i 'salt\|blind\|guess\|enumerat' bip-waystone.md
+(no matches)

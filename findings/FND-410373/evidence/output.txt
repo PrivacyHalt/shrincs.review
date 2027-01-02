@@ -1,0 +1,9 @@
+unsalted     distinct_roots=1 observer_candidates=6006 unspent_matched=999/999
+index-salt   distinct_roots=1000 observer_candidates=6006 unspent_matched=999/999
+secret-salt  distinct_roots=1000 observer_candidates=6006 unspent_matched=0/999
+missing-key control matched: 0
+AB spend control-path len 32 equals TapBranch(AC,BC): True
+public-derived-keys  distinct_roots=1000 observer_candidates=6000 matched=1000/1000
+secret-tweaked-keys  distinct_roots=1000 observer_candidates=6000 matched=0/1000
+P2TR bare-H matched=20/20  P2TR H+rG matched=0/20 distinct=20
+P2MR same tree: witness program == root: c90331b5f19095de..., recomputable from leaves alone
