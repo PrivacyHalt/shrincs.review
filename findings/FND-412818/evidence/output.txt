@@ -1,0 +1,31 @@
+=== 1. Exact verification against FND-306109 Musashi MC68000 logs ===
+70/70 Musashi runs checked: max_err(cycles)=0, max_err(mul_var)=0, max_err(rest)=0, max_err(fixed_mul_control)=0
+
+=== 2. Stage-1 MULU.W linear-regression rank and exact Shannon entropy ===
+33 halfword cycle weights (constant in e): [108, 72, 54, 72]x8 + [108] -> design matrix rank = 1
+W_b(sk): max=2230 (11.12 bits support), mean=1115.00, std=50.4480, exact H(W_b(sk))=7.7038 bits (Stage-1 cycle std=908.06 cycles)
+Target 33 halfword popcounts total entropy: 32*H(Bin(16,0.5)) + H(Bin(9,0.5)) = 100.1195 bits
+
+=== 3. Per-signature reduction & carry variance decomposition ===
+Reduction MULU (10*(Wa(h0)+Wa(h1))): mean=10646.9, std=444.3 cycles
+Stage-1 carries (14*c1):             mean=161.8, std=83.1 cycles
+Stages 2-3 carries (14*c23):         mean=111.0, std=47.2 cycles
+Total variable residual (fixed sk):  mean=10919.7, std=466.7 cycles
+Conditional entropy H(Wa(h0)+Wa(h1) | e) over 10,000 keys: 7.497 bits/sig (285 distinct values)
+
+=== Full 521-bit P-521 key recovery from aggregate MC68000 p521_scalar_mul timing ===
+seed=1 M= 6000 sigma=   0 model=mulu-only -> EXACT 521/521 BITS RECOVERED (rank=0) [32.75s]
+  true_sk: 002161954dcc47b1e89d123004ef8df510e624c123126ffda722b27a48e29a233673642e1c7bc266a3a792f89756082a4514853b559647364ceab3f2af6d0fc710c5
+  rec_sk : 002161954dcc47b1e89d123004ef8df510e624c123126ffda722b27a48e29a233673642e1c7bc266a3a792f89756082a4514853b559647364ceab3f2af6d0fc710c5
+  exact_bit_match: YES (521/521)
+seed=2 M= 6000 sigma=   0 model=mulu-only -> EXACT 521/521 BITS RECOVERED (rank=0) [32.02s]
+seed=3 M= 6000 sigma=   0 model=mulu-only -> EXACT 521/521 BITS RECOVERED (rank=0) [33.98s]
+seed=1 M= 8000 sigma= 200 model=mulu-only -> EXACT 521/521 BITS RECOVERED (rank=0) [33.97s]
+seed=1 M= 6000 sigma=   0 model=full-68k  -> EXACT 521/521 BITS RECOVERED (rank=0) [26.38s]
+  true_sk: 002161954dcc47b1e89d123004ef8df510e624c123126ffda722b27a48e29a233673642e1c7bc266a3a792f89756082a4514853b559647364ceab3f2af6d0fc710c5
+  rec_sk : 002161954dcc47b1e89d123004ef8df510e624c123126ffda722b27a48e29a233673642e1c7bc266a3a792f89756082a4514853b559647364ceab3f2af6d0fc710c5
+  exact_bit_match: YES (521/521)
+seed=2 M= 6000 sigma=   0 model=full-68k  -> EXACT 521/521 BITS RECOVERED (rank=0) [27.71s]
+seed=3 M= 6000 sigma=   0 model=full-68k  -> EXACT 521/521 BITS RECOVERED (rank=0) [23.75s]
+seed=1 M= 8000 sigma= 200 model=full-68k  -> EXACT 521/521 BITS RECOVERED (rank=0) [29.46s]
+seed=1 M=20000 sigma= 500 model=full-68k  -> DROPPED at bit  32 (489 MSBs) [64.45s]
